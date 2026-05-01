@@ -24,6 +24,11 @@ ARG ZULU_URL=https://cdn.azul.com/zulu/bin/${ZULU_FILE}
 
 WORKDIR /tmp/setup
 
+# Copy local installer files (pre-downloaded to avoid SSL proxy issues)
+COPY ibgateway-10.46.1d-standalone-linux-x64.sh .
+COPY ibgateway-10.46.1d-standalone-linux-x64.sh.sha256 .
+COPY IBCLinux-3.23.0.zip .
+
 # Prepare system
 RUN apt-get update -y && \
   apt-get install --no-install-recommends --yes \
@@ -36,10 +41,6 @@ RUN apt-get update -y && \
     ln -s /usr/local/${ZULU_NAME} /usr/local/zulu17 ; \
   fi && \
 # Install IB Gateway
-# Use this instead of "RUN curl .." to install a local file:
-#COPY ibgateway-${IB_GATEWAY_VERSION}-standalone-linux-x64.sh .
-  curl -sSOL ${IB_GATEWAY_URL} && \
-  curl -sSOL ${IB_GATEWAY_URL}.sha256 && \
   sha256sum --check ./${IB_GATEWAY_FILE}.sha256 &&\
   chmod a+x ./${IB_GATEWAY_FILE} && \
   if [ "$(uname -m)" = "aarch64" ]; then \
@@ -48,7 +49,6 @@ RUN apt-get update -y && \
     ./${IB_GATEWAY_FILE} -q -dir /root/Jts/ibgateway/${IB_GATEWAY_VERSION} ; \
   fi && \
   # Install IBC
-  curl -sSOL ${IBC_URL} && \
   mkdir /root/ibc && \
   unzip ./${IBC_FILE} -d /root/ibc && \
   chmod -R u+x /root/ibc/*.sh && \

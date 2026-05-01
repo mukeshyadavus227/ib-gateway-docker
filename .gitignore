@@ -6,3 +6,9 @@ ssh/
 /*_password.txt
 /pass/*
 /init-scripts/*
+latest/ibgateway-*.sh
+latest/ibgateway-*.sha256
+latest/IBCLinux-*.zip
+stable/ibgateway-*.sh
+stable/ibgateway-*.sha256
+stable/IBCLinux-*.zip
